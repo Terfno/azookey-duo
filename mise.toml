@@ -1,0 +1,10 @@
+[tools]
+ruby = "4.0.10"
+
+[tasks.setup]
+description = "Install gems from Gemfile.lock"
+run = "BUNDLE_FROZEN=true bundle install"
+
+[tasks.test]
+description = "Run the Custard schema tests"
+run = "BUNDLE_FROZEN=true bundle exec ruby tests/test_custard_schema.rb"
