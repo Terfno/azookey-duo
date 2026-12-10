@@ -1,0 +1,16 @@
+{
+  "lsp": {
+    "json-language-server": {
+      "settings": {
+        "json": {
+          "schemas": [
+            {
+              "fileMatch": ["layouts/onishi-*-duo-*.json"],
+              "url": "./schema/custard.schema.json"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

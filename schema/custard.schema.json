@@ -1,0 +1,963 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Custard keyboard definition",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "identifier",
+    "language",
+    "input_style",
+    "metadata",
+    "interface"
+  ],
+  "properties": {
+    "identifier": {
+      "type": "string",
+      "description": "配列を識別する文字列です。"
+    },
+    "language": {
+      "enum": [
+        "en_US",
+        "ja_JP",
+        "el_GR",
+        "none",
+        "undefined"
+      ],
+      "description": "変換対象の言語です。"
+    },
+    "input_style": {
+      "enum": [
+        "direct",
+        "roman2kana"
+      ],
+      "description": "入力方式です。"
+    },
+    "metadata": {
+      "$ref": "#/$defs/metadata"
+    },
+    "interface": {
+      "$ref": "#/$defs/interface"
+    }
+  },
+  "$defs": {
+    "metadata": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "custard_version",
+        "display_name"
+      ],
+      "properties": {
+        "custard_version": {
+          "enum": [
+            "1.0",
+            "1.1",
+            "1.2"
+          ]
+        },
+        "display_name": {
+          "type": "string"
+        }
+      }
+    },
+    "layout": {
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "type",
+            "row_count",
+            "column_count"
+          ],
+          "properties": {
+            "type": {
+              "const": "grid_fit"
+            },
+            "row_count": {
+              "type": "number",
+              "description": "水平方向に並べるキー数です（Swift の rowCount）。"
+            },
+            "column_count": {
+              "type": "number",
+              "description": "垂直方向に並べるキー数です（Swift の columnCount）。"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "type",
+            "direction",
+            "row_count",
+            "column_count"
+          ],
+          "properties": {
+            "type": {
+              "const": "grid_scroll"
+            },
+            "direction": {
+              "enum": [
+                "vertical",
+                "horizontal"
+              ]
+            },
+            "row_count": {
+              "type": "number",
+              "description": "スクロール方向に直交する一列あたりのキー数です。"
+            },
+            "column_count": {
+              "type": "number",
+              "description": "画面内に収めるスクロール方向のキー数です。"
+            }
+          }
+        }
+      ]
+    },
+    "gridFitSpecifier": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "x",
+        "y",
+        "width",
+        "height"
+      ],
+      "properties": {
+        "x": {
+          "type": "number",
+          "description": "左端の水平位置です。"
+        },
+        "y": {
+          "type": "number",
+          "description": "上端の垂直位置です。"
+        },
+        "width": {
+          "type": "number",
+          "description": "キーの幅です。負値は decoder が絶対値に変換します。"
+        },
+        "height": {
+          "type": "number",
+          "description": "キーの高さです。負値は decoder が絶対値に変換します。"
+        }
+      }
+    },
+    "gridScrollSpecifier": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "index"
+      ],
+      "properties": {
+        "index": {
+          "type": "integer"
+        }
+      }
+    },
+    "systemKey": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "type"
+      ],
+      "properties": {
+        "type": {
+          "enum": [
+            "change_keyboard",
+            "qwerty_language_switch",
+            "qwerty_shift",
+            "qwerty_dynamic_change",
+            "qwerty_space",
+            "enter",
+            "upper_lower",
+            "next_candidate",
+            "flick_kogaki",
+            "flick_kutoten",
+            "flick_hira_tab",
+            "flick_abc_tab",
+            "flick_star123_tab"
+          ]
+        }
+      }
+    },
+    "directions": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [],
+      "properties": {
+        "left": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "top": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "right": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "bottom": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    },
+    "label": {
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "text"
+          ],
+          "properties": {
+            "text": {
+              "type": "string"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "system_image"
+          ],
+          "properties": {
+            "system_image": {
+              "type": "string"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "type",
+            "text"
+          ],
+          "properties": {
+            "type": {
+              "const": "text"
+            },
+            "text": {
+              "type": "string"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "type",
+            "system_image"
+          ],
+          "properties": {
+            "type": {
+              "const": "system_image"
+            },
+            "system_image": {
+              "type": "string"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "type",
+            "main",
+            "sub"
+          ],
+          "properties": {
+            "type": {
+              "const": "main_and_sub"
+            },
+            "main": {
+              "type": "string"
+            },
+            "sub": {
+              "type": "string"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "type",
+            "main",
+            "directions"
+          ],
+          "properties": {
+            "type": {
+              "const": "main_and_directions"
+            },
+            "main": {
+              "type": "string"
+            },
+            "directions": {
+              "$ref": "#/$defs/directions"
+            }
+          }
+        }
+      ]
+    },
+    "design": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "label",
+        "color"
+      ],
+      "properties": {
+        "label": {
+          "$ref": "#/$defs/label"
+        },
+        "color": {
+          "enum": [
+            "normal",
+            "special",
+            "selected",
+            "unimportant"
+          ]
+        }
+      }
+    },
+    "variationDesign": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "label"
+      ],
+      "properties": {
+        "label": {
+          "$ref": "#/$defs/label"
+        }
+      }
+    },
+    "action": {
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "type",
+            "text"
+          ],
+          "properties": {
+            "type": {
+              "enum": [
+                "input",
+                "direct_input"
+              ]
+            },
+            "text": {
+              "type": "string"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "type"
+          ],
+          "properties": {
+            "type": {
+              "enum": [
+                "paste",
+                "__paste",
+                "smart_delete_default",
+                "complete",
+                "enable_resizing_mode",
+                "toggle_cursor_bar",
+                "toggle_caps_lock_state",
+                "toggle_tab_bar",
+                "dismiss_keyboard"
+              ]
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "type"
+          ],
+          "properties": {
+            "type": {
+              "const": "replace_default"
+            },
+            "replace_type": {
+              "enum": [
+                "default",
+                "dakuten",
+                "handakuten",
+                "kogaki",
+                null
+              ]
+            },
+            "fallbacks": {
+              "type": [
+                "array",
+                "null"
+              ],
+              "items": {
+                "enum": [
+                  "default",
+                  "dakuten",
+                  "handakuten",
+                  "kogaki"
+                ]
+              }
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "type",
+            "table"
+          ],
+          "properties": {
+            "type": {
+              "const": "replace_last_characters"
+            },
+            "table": {
+              "type": "object",
+              "additionalProperties": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "type",
+            "count"
+          ],
+          "properties": {
+            "type": {
+              "enum": [
+                "delete",
+                "move_cursor"
+              ]
+            },
+            "count": {
+              "type": "integer"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "type",
+            "direction",
+            "targets"
+          ],
+          "properties": {
+            "type": {
+              "enum": [
+                "smart_delete",
+                "smart_move_cursor"
+              ]
+            },
+            "direction": {
+              "enum": [
+                "forward",
+                "backward"
+              ]
+            },
+            "targets": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "type",
+            "selection"
+          ],
+          "properties": {
+            "type": {
+              "const": "select_candidate"
+            },
+            "selection": {
+              "oneOf": [
+                {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "type"
+                  ],
+                  "properties": {
+                    "type": {
+                      "enum": [
+                        "first",
+                        "last"
+                      ]
+                    }
+                  }
+                },
+                {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "type",
+                    "value"
+                  ],
+                  "properties": {
+                    "type": {
+                      "enum": [
+                        "offset",
+                        "exact"
+                      ]
+                    },
+                    "value": {
+                      "type": "integer"
+                    }
+                  }
+                }
+              ]
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "type",
+            "forms"
+          ],
+          "properties": {
+            "type": {
+              "const": "complete_character_form"
+            },
+            "forms": {
+              "type": "array",
+              "items": {
+                "enum": [
+                  "hiragana",
+                  "katakana",
+                  "halfwidth_katakana",
+                  "uppercase",
+                  "lowercase"
+                ]
+              }
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "type",
+            "tab_type",
+            "identifier"
+          ],
+          "properties": {
+            "type": {
+              "const": "move_tab"
+            },
+            "tab_type": {
+              "enum": [
+                "system",
+                "custom"
+              ]
+            },
+            "identifier": {
+              "type": "string"
+            }
+          },
+          "allOf": [
+            {
+              "if": {
+                "properties": {
+                  "tab_type": {
+                    "const": "system"
+                  }
+                },
+                "required": [
+                  "tab_type"
+                ]
+              },
+              "then": {
+                "properties": {
+                  "identifier": {
+                    "enum": [
+                      "user_japanese",
+                      "user_english",
+                      "flick_japanese",
+                      "flick_english",
+                      "flick_numbersymbols",
+                      "qwerty_japanese",
+                      "qwerty_english",
+                      "qwerty_numbers",
+                      "qwerty_symbols",
+                      "last_tab",
+                      "clipboard_history_tab",
+                      "emoji_tab",
+                      "__user_japanese",
+                      "__user_english",
+                      "__flick_japanese",
+                      "__flick_english",
+                      "__flick_numbersymbols",
+                      "__qwerty_japanese",
+                      "__qwerty_english",
+                      "__qwerty_numbers",
+                      "__qwerty_symbols",
+                      "__last_tab",
+                      "__clipboard_history_tab",
+                      "__emoji_tab"
+                    ]
+                  }
+                }
+              }
+            }
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "type",
+            "scheme_type",
+            "target"
+          ],
+          "properties": {
+            "type": {
+              "const": "launch_application"
+            },
+            "scheme_type": {
+              "enum": [
+                "azooKey",
+                "shortcuts"
+              ]
+            },
+            "target": {
+              "type": "string"
+            }
+          }
+        }
+      ]
+    },
+    "longpress": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "start",
+        "repeat"
+      ],
+      "properties": {
+        "duration": {
+          "enum": [
+            "normal",
+            "light",
+            null
+          ],
+          "description": "省略または null の場合、decoder は normal を使います。"
+        },
+        "start": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/action"
+          }
+        },
+        "repeat": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/action"
+          }
+        }
+      }
+    },
+    "variationKey": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "design",
+        "press_actions",
+        "longpress_actions"
+      ],
+      "properties": {
+        "design": {
+          "$ref": "#/$defs/variationDesign"
+        },
+        "press_actions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/action"
+          }
+        },
+        "longpress_actions": {
+          "$ref": "#/$defs/longpress"
+        }
+      }
+    },
+    "variation": {
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "type",
+            "direction",
+            "key"
+          ],
+          "properties": {
+            "type": {
+              "const": "flick_variation"
+            },
+            "direction": {
+              "enum": [
+                "left",
+                "top",
+                "right",
+                "bottom"
+              ]
+            },
+            "key": {
+              "$ref": "#/$defs/variationKey"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "type",
+            "key"
+          ],
+          "properties": {
+            "type": {
+              "const": "longpress_variation"
+            },
+            "key": {
+              "$ref": "#/$defs/variationKey"
+            }
+          }
+        }
+      ]
+    },
+    "customKey": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "design",
+        "press_actions",
+        "longpress_actions",
+        "variations"
+      ],
+      "properties": {
+        "design": {
+          "$ref": "#/$defs/design"
+        },
+        "press_actions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/action"
+          },
+          "description": "通常タップ時に順に実行する action です."
+        },
+        "longpress_actions": {
+          "$ref": "#/$defs/longpress",
+          "description": "長押し時の開始・繰り返し action です."
+        },
+        "variations": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/variation"
+          },
+          "description": "フリックまたは長押しで選べるキー変種です."
+        },
+        "shows_tap_bubble": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        }
+      }
+    },
+    "element": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "specifier_type",
+        "specifier",
+        "key_type",
+        "key"
+      ],
+      "properties": {
+        "specifier_type": {
+          "enum": [
+            "grid_fit",
+            "grid_scroll"
+          ]
+        },
+        "specifier": {},
+        "key_type": {
+          "enum": [
+            "custom",
+            "system"
+          ]
+        },
+        "key": {}
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "specifier_type": {
+                "const": "grid_fit"
+              }
+            },
+            "required": [
+              "specifier_type"
+            ]
+          },
+          "then": {
+            "properties": {
+              "specifier": {
+                "$ref": "#/$defs/gridFitSpecifier"
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "specifier": {
+                "$ref": "#/$defs/gridScrollSpecifier"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "key_type": {
+                "const": "custom"
+              }
+            },
+            "required": [
+              "key_type"
+            ]
+          },
+          "then": {
+            "properties": {
+              "key": {
+                "$ref": "#/$defs/customKey"
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "key": {
+                "$ref": "#/$defs/systemKey"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "interface": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "key_style",
+        "key_layout",
+        "keys"
+      ],
+      "properties": {
+        "key_style": {
+          "enum": [
+            "tenkey_style",
+            "pc_style"
+          ]
+        },
+        "key_layout": {
+          "$ref": "#/$defs/layout"
+        },
+        "keys": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/element"
+          }
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "keys": {
+                "contains": {
+                  "properties": {
+                    "key_type": {
+                      "const": "system"
+                    },
+                    "key": {
+                      "properties": {
+                        "type": {
+                          "enum": [
+                            "qwerty_language_switch",
+                            "qwerty_shift",
+                            "qwerty_dynamic_change",
+                            "qwerty_space"
+                          ]
+                        }
+                      },
+                      "required": [
+                        "type"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "key_type",
+                    "key"
+                  ]
+                }
+              }
+            },
+            "required": [
+              "keys"
+            ]
+          },
+          "then": {
+            "properties": {
+              "key_style": {
+                "const": "pc_style"
+              },
+              "key_layout": {
+                "properties": {
+                  "type": {
+                    "const": "grid_fit"
+                  }
+                },
+                "required": [
+                  "type"
+                ]
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

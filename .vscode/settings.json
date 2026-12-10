@@ -1,0 +1,8 @@
+{
+  "json.schemas": [
+    {
+      "fileMatch": ["/layouts/onishi-*-duo-*.json"],
+      "url": "./schema/custard.schema.json"
+    }
+  ]
+}
