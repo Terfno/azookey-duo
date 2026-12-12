@@ -2,6 +2,20 @@
 
 `layouts/` の配列データは azooKey の現行 CustardKit 形式に沿っています。`schema/custard.schema.json` は編集補助と JSON 構造の検証のための非公式なプロジェクト用 Schema です。アプリの配列仕様を定める公式資料ではありません。
 
+## スクリーンショット
+
+### キーボード配列
+
+<img src="https://i.gyazo.com/74a2dccb251aac5cfce312051ffb1c46.png" alt="azooKey のキーボード配列（1枚目）" width="240">
+<img src="https://i.gyazo.com/c070ee1ed50a994df4cc38c788d8f260.png" alt="azooKey のキーボード配列（2枚目）" width="240">
+
+### 音声入力
+
+<img src="https://i.gyazo.com/ba280f290d8c19ef2ea8e0636d4f733f.png" alt="AssistiveTouch のダブルタップ設定" width="240">
+<img src="https://i.gyazo.com/36b81b06b7ddf7f00de295fc62e81943.png" alt="音声入力をクリップボードにコピーするショートカット" width="240">
+
+出典は [iPhone Duo は文字入力が辛いので azooKey で解決する](https://scrapbox.io/terfno/iPhone_Duo_%E3%81%AF%E6%96%87%E5%AD%97%E5%85%A5%E5%8A%9B%E3%81%8C%E8%BE%9B%E3%81%84%E3%81%AE%E3%81%A7_azooKey_%E3%81%A7%E8%A7%A3%E6%B1%BA%E3%81%99%E3%82%8B) です。
+
 ## VS Code
 
 `.vscode/settings.json` で `layouts/onishi-*-duo-*.json` に Schema を関連付けています。対象ファイルを開くと入力補完と検証が利用できます。
